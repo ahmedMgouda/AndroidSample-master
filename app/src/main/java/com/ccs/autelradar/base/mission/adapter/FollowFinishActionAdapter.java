@@ -1,0 +1,15 @@
+package com.ccs.autelradar.base.mission.adapter;
+
+import android.content.Context;
+
+import com.autel.common.mission.FollowFinishedAction;
+import com.ccs.autelradar.base.adapter.SelectorAdapter;
+
+public class FollowFinishActionAdapter extends SelectorAdapter<FollowFinishedAction> {
+
+    public FollowFinishActionAdapter(Context context) {
+        super(context);
+        elementList.add(FollowFinishedAction.RETURN_HOME);
+        elementList.add(FollowFinishedAction.RETURN_TO_MY_LOCATION);
+    }
+}

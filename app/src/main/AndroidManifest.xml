@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.ccs.autelradar">
+
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <!-- Support devices without USB host mode since there are other connection types -->
+
+    <application
+        android:name="com.ccs.autelradar.TestApplication"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+        <uses-library android:name="com.android.future.usb.accessory" />
+
+        <activity
+            android:name="com.ccs.autelradar.ProductActivity"
+            android:configChanges="orientation|keyboardHidden|screenSize"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name="com.ccs.autelradar.evo.G2RemoteControllerActivity" />
+        <activity android:name="com.ccs.autelradar.evo.G2FlyControllerActivity" />
+        <activity android:name="com.ccs.autelradar.evo2.Evo2FlyControllerActivity" />
+        <activity android:name="com.ccs.autelradar.evo2.Evo2BatteryActivity" />
+        <activity android:name="com.ccs.autelradar.evo2.Evo2GimbalActivity" />
+        <activity android:name="com.ccs.autelradar.evo2.Evo2DspActivity" />
+        <activity android:name="com.ccs.autelradar.evo.G2GimbalActivity" />
+        <activity android:name="com.ccs.autelradar.evo.G2DspActivity" />
+        <activity android:name="com.ccs.autelradar.evo.G2BatteryActivity" />
+        <activity android:name="com.ccs.autelradar.xstar.XStarRemoteControllerActivity" />
+        <activity android:name="com.ccs.autelradar.xstar.XStarFlyControllerActivity" />
+        <activity android:name="com.ccs.autelradar.xstar.XStarGimbalActivity" />
+        <activity android:name="com.ccs.autelradar.xstar.XStarDspActivity" />
+        <activity android:name="com.ccs.autelradar.xstar.XStarBatteryActivity" />
+        <activity android:name="com.ccs.autelradar.premium.XStarPremiumRemoteControllerActivity" />
+        <activity android:name="com.ccs.autelradar.premium.XStarPremiumFlyControllerActivity" />
+        <activity android:name="com.ccs.autelradar.premium.XStarPremiumGimbalActivity" />
+        <activity android:name="com.ccs.autelradar.premium.XStarPremiumDspActivity" />
+        <activity android:name="com.ccs.autelradar.premium.XStarPremiumBatteryActivity" />
+        <activity android:name="com.ccs.autelradar.evo2.mission.Evo2MissionActivity" />
+        <activity
+            android:name="com.ccs.autelradar.evo2.mission.Evo2WayPointActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.ccs.autelradar.base.camera.CameraActivity"
+            android:configChanges="keyboardHidden|orientation|screenSize"
+            android:screenOrientation="landscape" />
+        <activity android:name="com.ccs.autelradar.base.BatteryActivity" />
+        <activity android:name="com.ccs.autelradar.base.album.AlbumActivity" />
+        <activity android:name="com.ccs.autelradar.rtk.Evo2RTKActivity" />
+        <activity
+            android:name="com.ccs.autelradar.base.mission.MissionActivity"
+            android:configChanges="keyboardHidden|orientation|screenSize"
+            android:screenOrientation="landscape" />
+        <activity
+            android:name="com.ccs.autelradar.base.mission.AMapMissionActivity"
+            android:configChanges="keyboardHidden|orientation|screenSize"
+            android:screenOrientation="landscape" />
+        <activity
+            android:name="com.ccs.autelradar.base.mission.GMapMissionActivity"
+            android:configChanges="keyboardHidden|orientation|screenSize"
+            android:screenOrientation="landscape" />
+        <activity
+            android:name="com.ccs.autelradar.base.CodecActivity"
+            android:configChanges="orientation|keyboardHidden|screenSize"
+            android:screenOrientation="sensorLandscape" />
+        <activity
+            android:name="com.ccs.autelradar.evo2.LivePushActivity"
+            android:configChanges="orientation|keyboardHidden|screenSize"
+            android:screenOrientation="sensorLandscape" />
+
+        <receiver android:name="com.ccs.autelradar.UsbBroadCastReceiver">
+            <intent-filter>
+                <action android:name="com.autel.sdk.action.USB_ACCESSORY_ATTACHED" />
+            </intent-filter>
+        </receiver>
+
+        <meta-data
+            android:name="com.amap.api.v2.apikey"
+            android:value="5756dc4dcc4a63ccb8a999c93d503be0" />
+        <meta-data
+            android:name="com.google.android.maps.v2.API_KEY"
+            android:value="AIzaSyDQbPdnNBGtzSjdPtQaO3F_EmVHX4EttKE" />
+
+        <meta-data
+            android:name="com.google.android.gms.version"
+            android:value="@integer/google_play_services_version" />
+    </application>
+
+</manifest>
